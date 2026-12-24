@@ -2,7 +2,7 @@
 
 ## Environment
 
-The Python environment for preprocessing and plotting of the SocioPatterns conferences dataset is defined in `requirements.txt`.
+The Python environment for preprocessing and plotting of the SocioPatterns conferences dataset is defined in `requirements.txt` in the root directory of the repository.
 
 [`stu`](https://github.com/kunegis/stu) is used for build automation.
 

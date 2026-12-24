@@ -1,0 +1,28 @@
+@all: [deps.preprocessed];
+
+CONFS = { PS HS }
+
+>deps.preprocessed: CONFS
+{
+    for CONF in $(cat CONFS); do
+        echo "preprocessed/edges-duration-${CONF}.csv"
+        echo "preprocessed/triangles-duration-${CONF}.csv"
+        echo "preprocessed/tetrahedra-duration-${CONF}.csv"
+    done
+}
+
+preprocessed/:
+{
+    mkdir -p preprocessed/
+}
+
+preprocessed/$Kn-duration-$CONF.csv: data/tij_$CONF.dat data/metadata_$CONF.csv -p preprocessed/ tij2$Kn-duration.py
+{
+    ./tij2$Kn-duration.py data/tij_$CONF.dat data/metadata_$CONF.csv preprocessed/$Kn-duration-$CONF.csv
+}
+
+# clean
+@clean:
+{
+    rm -rf preprocessed/ deps.preprocessed CONFS
+}
