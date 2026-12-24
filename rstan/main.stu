@@ -1,0 +1,148 @@
+@all: [deps.results] [deps.results.homophily] [deps.results.homophily-null] [deps.results.cox] [deps.results.rmst] [deps.results.beta-interval] [deps.results.ph-test];
+
+@plots: results/plot-results-homophily.pdf results/plot-rmst-ci-bands.pdf results/plot-cox-bf-hr.pdf;
+
+CONFS = {WS16 ICCSS17 ECSS18 ECIR19}
+N_THRESH_EDGES = {20}
+N_THRESH_TRIANGLES = {20}
+N_THRESH_TETRAHEDRA = {10}
+
+>deps.results: CONFS N_THRESH_EDGES N_THRESH_TRIANGLES N_THRESH_TETRAHEDRA
+{
+    for CONF in $(cat CONFS); do
+        for N_THRES in $(cat N_THRESH_EDGES); do
+            echo "results/edges-${CONF}-N_THRES-${N_THRES}.csv"
+            echo "results/edges-${CONF}-N_THRES-${N_THRES}.diag"
+        done
+    done
+    for CONF in $(cat CONFS); do
+        for N_THRES in $(cat N_THRESH_TRIANGLES); do
+            echo "results/triangles-${CONF}-N_THRES-${N_THRES}.csv"
+            echo "results/triangles-${CONF}-N_THRES-${N_THRES}.diag"
+        done
+    done
+    for CONF in $(cat CONFS); do
+        for N_THRES in $(cat N_THRESH_TETRAHEDRA); do
+            echo "results/tetrahedra-${CONF}-N_THRES-${N_THRES}.csv"
+            echo "results/tetrahedra-${CONF}-N_THRES-${N_THRES}.diag"
+        done
+    done
+}
+
+>deps.results.homophily: CONFS
+{
+    for CONF in $(cat CONFS); do
+        echo "results/homophily-edges-${CONF}"
+        echo "results/homophily-triangles-${CONF}"
+        echo "results/homophily-tetrahedra-${CONF}"
+    done
+}
+
+>deps.results.cox: CONFS
+{
+    for CONF in $(cat CONFS); do
+        echo "results/cox-edges-${CONF}"
+        echo "results/cox-triangles-${CONF}"
+        echo "results/cox-tetrahedra-${CONF}"
+    done
+}
+
+>deps.results.rmst: CONFS
+{
+    for CONF in $(cat CONFS); do
+        echo "results/rmst-edges-${CONF}"
+        echo "results/rmst-triangles-${CONF}"
+        echo "results/rmst-tetrahedra-${CONF}"
+    done
+}
+
+>deps.results.beta-interval: CONFS
+{
+    for CONF in $(cat CONFS); do
+        echo "results/beta-interval-edges-${CONF}"
+        echo "results/beta-interval-triangles-${CONF}"
+        echo "results/beta-interval-tetrahedra-${CONF}"
+    done
+}
+
+>deps.results.ph-test: CONFS
+{
+    for CONF in $(cat CONFS); do
+        echo "results/ph-test-edges-${CONF}"
+        echo "results/ph-test-triangles-${CONF}"
+        echo "results/ph-test-tetrahedra-${CONF}"
+    done
+}
+
+>deps.results.homophily-null: CONFS
+{
+    for CONF in $(cat CONFS); do
+        echo "results/homophily-edges-${CONF}-null"
+        echo "results/homophily-triangles-${CONF}-null"
+        echo "results/homophily-tetrahedra-${CONF}-null"
+    done
+}
+
+results/:
+{
+    mkdir -p results/
+}
+
+results/$Kn-$CONF-N_THRES-$N_THRESH.diag: ../conferences/preprocessed/$Kn-duration-$CONF.csv -p results/ $Kn-model-comparison-conferences.R ../utils/output-results.R
+{
+    Rscript $Kn-model-comparison-conferences.R ../conferences/preprocessed/$Kn-duration-$CONF.csv results/$Kn-$CONF-N_THRES-$N_THRESH.csv $N_THRESH > results/$Kn-$CONF-N_THRES-$N_THRESH.diag 2>&1
+}
+
+results/$Kn-$CONF-N_THRES-$N_THRESH.csv: results/$Kn-$CONF-N_THRES-$N_THRESH.diag;
+
+>results/homophily-$Kn-${CONF}: ../conferences/preprocessed/$Kn-duration-$CONF.csv -p results/ $Kn-model-comparison-conferences-homophily.R $Kn-powerlaw.stan $Kn-hierarchical-powerlaw-groupwise.stan
+{
+    Rscript $Kn-model-comparison-conferences-homophily.R ../conferences/preprocessed/$Kn-duration-$CONF.csv
+}
+
+>results/homophily-$Kn-${CONF}-null: ../conferences/preprocessed/$Kn-duration-$CONF.csv -p results/ $Kn-model-comparison-conferences-null.R $Kn-powerlaw.stan $Kn-hierarchical-powerlaw-groupwise.stan
+{
+    Rscript $Kn-model-comparison-conferences-null.R ../conferences/preprocessed/$Kn-duration-$CONF.csv
+}
+
+>results/cox-$Kn-${CONF}: ../conferences/preprocessed/$Kn-duration-$CONF.csv -p results/ $Kn-model-comparison-conferences-cox.R
+{
+    Rscript $Kn-model-comparison-conferences-cox.R ../conferences/preprocessed/$Kn-duration-$CONF.csv
+}
+
+>results/rmst-$Kn-${CONF}: ../conferences/preprocessed/$Kn-duration-$CONF.csv -p results/ $Kn-rmst.R ../utils/rmst-test.R
+{
+    Rscript $Kn-rmst.R ../conferences/preprocessed/$Kn-duration-$CONF.csv
+}
+
+>results/beta-interval-$Kn-${CONF}: ../conferences/preprocessed/$Kn-duration-$CONF.csv -p results/ $Kn-beta-interval.R ../utils/beta-interval.R
+{
+    Rscript $Kn-beta-interval.R ../conferences/preprocessed/$Kn-duration-$CONF.csv
+}
+
+>results/ph-test-$Kn-${CONF}: ../conferences/preprocessed/$Kn-duration-$CONF.csv -p results/ $Kn-ph-test.R
+{
+    Rscript $Kn-ph-test.R ../conferences/preprocessed/$Kn-duration-$CONF.csv
+}
+
+# plots
+results/plot-results-homophily.pdf: plot-results-homophily.py -p results/
+{
+    ./plot-results-homophily.py
+}
+
+results/plot-rmst-ci-bands.pdf: plot-rmst-ci-bands.py -p [deps.results.rmst]
+{
+    ./plot-rmst-ci-bands.py
+}
+
+results/plot-cox-bf-hr.pdf: plot-cox-bf-hr.py -p [deps.results.beta-interval]
+{
+    ./plot-cox-bf-hr.py
+}
+
+# clean
+@clean:
+{
+    rm -rf deps.* CONFS N_THRESH_EDGES N_THRESH_OTHERS
+}
