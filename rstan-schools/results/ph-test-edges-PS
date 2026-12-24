@@ -1,0 +1,17 @@
+===== Proportional hazards test ====== 0: 1M-1F, 1: 2M =====
+Single term deletions
+
+Model:
+event ~ group * factor(time)
+                   Df Deviance    AIC    LRT Pr(>Chi)
+<none>                  101229 101431                
+group:factor(time) 49   101284 101388 54.215   0.2823
+
+===== Proportional hazards test ====== 0: 1F-1M, 1: 2F =====
+Single term deletions
+
+Model:
+event ~ group * factor(time)
+                   Df Deviance   AIC    LRT Pr(>Chi)
+<none>                   99206 99424                
+group:factor(time) 49    99266 99386 59.755   0.1396

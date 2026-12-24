@@ -1,0 +1,4 @@
+*.rds
+deps.*
+N_THRESH_*
+CONFS

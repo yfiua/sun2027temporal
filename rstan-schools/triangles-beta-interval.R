@@ -1,0 +1,1 @@
+../rstan/triangles-beta-interval.R

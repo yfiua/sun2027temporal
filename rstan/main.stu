@@ -144,5 +144,5 @@ results/plot-cox-bf-hr.pdf: plot-cox-bf-hr.py -p [deps.results.beta-interval]
 # clean
 @clean:
 {
-    rm -rf deps.* CONFS N_THRESH_EDGES N_THRESH_OTHERS
+    rm -rf deps.* CONFS N_THRESH_* results/
 }

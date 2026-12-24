@@ -1,0 +1,15 @@
+===== RMST summary ====== 0: 3M-1F, 1: 4M =====
+  tau   diff_est diff_lower diff_upper    diff_p ratio_est ratio_lower ratio_upper   ratio_p n_risk_0 n_risk_1
+1   3 -0.0259467  -0.132892 0.08099862 0.6344166 0.9766856   0.8866187    1.075902 0.6327225        1        1
+
+===== RMST summary ====== 0: 2M-2F, 1: 3M-1F =====
+  tau   diff_est  diff_lower diff_upper    diff_p ratio_est ratio_lower ratio_upper   ratio_p n_risk_0 n_risk_1
+1   3 0.05734767 -0.04484716  0.1595425 0.2713959  1.054329   0.9607753    1.156993 0.2644525        0        1
+
+===== RMST summary ====== 0: 2F-2M, 1: 3F-1M =====
+  tau  diff_est  diff_lower diff_upper     diff_p ratio_est ratio_lower ratio_upper    ratio_p n_risk_0 n_risk_1
+1   4 0.1398467 0.008309865  0.2713836 0.03717972  1.132486    1.012463    1.266738 0.02950613        0        2
+
+===== RMST summary ====== 0: 3F-1M, 1: 4F =====
+  tau    diff_est diff_lower diff_upper    diff_p ratio_est ratio_lower ratio_upper   ratio_p n_risk_0 n_risk_1
+1   4 -0.04486466 -0.1994534  0.1097241 0.5694784  0.962469   0.8441207     1.09741 0.5677076        2        1

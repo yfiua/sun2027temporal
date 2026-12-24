@@ -1,0 +1,1 @@
+../rstan/triangles-hierarchical-exponential.stan
