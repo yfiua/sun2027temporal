@@ -1,0 +1,112 @@
+# version 2.6
+@all: @mech-comparison @jitter @const-eta;
+
+@mech-comparison: sim-mech-comparison.pdf;
+@jitter: [deps.sim.jitter] [deps.results.jitter] illustration-beta.pdf illustration-truncnorm.pdf;
+@const-eta: [deps.sim.const-eta] [deps.plots.const-eta];
+
+sim-mech-comparison.pdf: plot-sim-mech-comparison.py sim-result-mech-1.csv sim-result-mech-2.csv
+{
+    ./plot-sim-mech-comparison.py
+}
+
+sim-result-mech-$N.csv:
+{
+    ./simulation-mech-$N.py
+}
+
+>deps.sim.jitter:
+{
+    for i in $(seq 1 5); do
+        for kappa in 10 15 20 100; do
+            echo sim-jitter/mech-1-beta-$kappa-run-$i.csv
+            echo sim-jitter/mech-1-pairwise-beta-$kappa-run-$i.csv
+        done
+        for sigma in 0.05 0.10 0.12 0.15; do
+            echo sim-jitter/mech-1-truncnorm-$sigma-run-$i.csv
+            echo sim-jitter/mech-1-pairwise-truncnorm-$sigma-run-$i.csv
+        done
+    done
+}
+
+>deps.results.jitter:
+{
+    for i in $(seq 1 5); do
+        for kappa in 10 15 20 100; do
+            echo sim-jitter/res-mech-1-beta-$kappa-run-$i.csv
+            echo sim-jitter/res-mech-1-pairwise-beta-$kappa-run-$i.csv
+        done
+        for sigma in 0.05 0.10 0.12 0.15; do
+            echo sim-jitter/res-mech-1-truncnorm-$sigma-run-$i.csv
+            echo sim-jitter/res-mech-1-pairwise-truncnorm-$sigma-run-$i.csv
+        done
+    done
+}
+
+>deps.sim.const-eta:
+{
+    for d in 0.5 1 2; do
+        echo sim-const-eta/sim-d-$d.csv
+    done
+}
+
+>deps.plots.const-eta:
+{
+    for d in 0.5 1 2; do
+        echo sim-const-eta/plot-const-eta-d-$d.pdf
+    done
+}
+
+sim-jitter/mech-1-$func-$param-run-$i.csv: -p sim-jitter/ simulation-mech-1-jitter-$func.py
+{
+    python3 simulation-mech-1-jitter-$func.py $param sim-jitter/mech-1-$func-$param-run-$i.csv
+}
+
+sim-jitter/mech-1-pairwise-$func-$param-run-$i.csv: -p sim-jitter/ simulation-mech-1-jitter-pairwise-$func.py
+{
+    python3 simulation-mech-1-jitter-pairwise-$func.py $param sim-jitter/mech-1-pairwise-$func-$param-run-$i.csv
+}
+
+sim-jitter/res-mech-1-$func-$param-run-$i.diag: sim-jitter/mech-1-$func-$param-run-$i.csv model-comparison-simulation.R
+{
+    Rscript model-comparison-simulation.R sim-jitter/mech-1-$func-$param-run-$i.csv sim-jitter/res-mech-1-$func-$param-run-$i.csv 20 > sim-jitter/res-mech-1-$func-$param-run-$i.diag 2>&1
+}
+
+sim-jitter/res-mech-1-$func-$param-run-$i.csv: sim-jitter/res-mech-1-$func-$param-run-$i.diag;
+
+sim-jitter/:
+{
+    mkdir -p sim-jitter/
+}
+
+# illustration
+illustration-beta.pdf: illustration-truncnorm.pdf;
+
+illustration-truncnorm.pdf: illustration-jitter.py
+{
+    python3 illustration-jitter.py
+}
+
+# simulation with constant eta
+sim-const-eta/sim-d-$d.csv: simulation-const-eta.py -p sim-const-eta/
+{
+    python simulation-const-eta.py $d sim-const-eta/sim-d-$d.csv
+}
+
+sim-const-eta/plot-const-eta-d-$d.pdf: plot-sim-const-eta.py sim-const-eta/sim-d-$d.csv
+{
+    python plot-sim-const-eta.py $d sim-const-eta/sim-d-$d.csv sim-const-eta/plot-const-eta-d-$d.pdf
+}
+
+sim-const-eta/:
+{
+    mkdir -p sim-const-eta/
+}
+
+@clean:
+{
+    rm -f deps.*
+    rm -f *.pdf sim-result-mech-*.csv
+    rm -rf sim-jitter/ sim-const-eta/
+    rm -f illustration-*.pdf
+}
