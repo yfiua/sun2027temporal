@@ -1,11 +1,5 @@
 # Data preprocessing - SocioPatterns school datasets
 
-## Environment
-
-The Python environment for data preprocessing is defined in `requirements.txt` in the root directory of the repository.
-
-[`stu`](https://github.com/kunegis/stu) is used for build automation.
-
 ## Data
 
 The raw data is available at [sociopatterns.org](https://sociopatterns.org/) and should be put into the `data/` folder:

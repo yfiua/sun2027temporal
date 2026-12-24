@@ -1,11 +1,5 @@
 # Data preprocessing and plotting - SocioPatterns conferences dataset
 
-## Environment
-
-The Python environment for preprocessing and plotting of the SocioPatterns conferences dataset is defined in `requirements.txt` in the root directory of the repository.
-
-[`stu`](https://github.com/kunegis/stu) is used for build automation.
-
 ## Data
 
 The raw data is available upon request from GESIS -- Leibniz Institute for the Social Sciences ([https://doi.org/10.7802/2351](https://doi.org/10.7802/2351), [https://doi.org/10.7802/2352](https://doi.org/10.7802/2352)), or by contacting the [corresponding author](https://orcid.org/0000-0002-4789-7316).
