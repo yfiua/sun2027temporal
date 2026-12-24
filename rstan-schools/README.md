@@ -1,6 +1,6 @@
 # Models and analyses - Schools
 
-Models and analyses of the school datasets.
+Models and analyses of the school datasets (Supplementary Note 8).
 
 * `deps.results`: Bayesian model comparison of the five models from Mechanisms I and II (Supplementary Table S7)
 * `deps.results.homophily`, `deps.results.homophily-null`: Bayesian model comparison and null models for assessing intergroup differences in contact duration (Supplementary Figure S8)

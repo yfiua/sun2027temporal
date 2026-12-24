@@ -2,7 +2,7 @@
 
 Models and analyses of the conferences dataset.
 
-* `deps.results`: Bayesian model comparison of the five models from Mechanisms I and II (Table 1)
+* `deps.results`: Bayesian model comparison of the five models from Mechanisms I and II (Table 1, Supplementary Note 3)
 * `deps.results.homophily`, `deps.results.homophily-null`: Bayesian model comparison and null models for assessing intergroup differences in contact duration (Figure 5)
 * `deps.results.cox`, `deps.results.beta-interval`: Cox proportional hazard regression for assessing homophily in contact duration (Figure 6)
 * `deps.results.ph-test`: Proportional-hazards assumption test (Supplementary Note 9)
