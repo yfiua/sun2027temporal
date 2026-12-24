@@ -1,0 +1,64 @@
+@all: [deps.preprocessed] [deps.plots];
+
+CONFS = { WS16 ICCSS17 ECSS18 ECIR19 }
+
+>deps.preprocessed: CONFS
+{
+    for CONF in $(cat CONFS); do
+        echo "preprocessed/edges-duration-${CONF}.csv"
+        echo "preprocessed/triangles-duration-${CONF}.csv"
+        echo "preprocessed/tetrahedra-duration-${CONF}.csv"
+    done
+}
+
+preprocessed/:
+{
+    mkdir -p preprocessed/
+}
+
+preprocessed/$Kn-duration-$CONF.csv: data/tij_$CONF.dat data/metadata_$CONF.csv -p preprocessed/ tij2$Kn-duration.py
+{
+    ./tij2$Kn-duration.py data/tij_$CONF.dat data/metadata_$CONF.csv preprocessed/$Kn-duration-$CONF.csv
+}
+
+
+# plots
+plots/:
+{
+    mkdir -p plots/
+}
+
+plots/contact_duration_distribution-all.pdf: -p plots/
+                                               ./plot-contact_duration_dists.py
+                                               [deps.preprocessed]
+{
+    ./plot-contact_duration_dists.py
+}
+
+plots/group-contact_duration_distribution-all.pdf: -p plots/
+                                                     ./plot-group-contact_duration_dists.py
+                                                     [deps.preprocessed]
+{
+    ./plot-group-contact_duration_dists.py
+}
+
+plots/group-top_k-contact_duration_distribution-all.pdf: -p plots/
+                                                            ./plot-group-top_k-contact_duration_dists.py
+                                                            [deps.preprocessed]
+{
+    ./plot-group-top_k-contact_duration_dists.py
+}
+
+plots/plot-contact_duration_distribution-homophily.pdf: -p plots/
+                                                            ./plot-contact_duration_dists-homophily.py
+                                                            [deps.preprocessed]
+{
+
+    ./plot-contact_duration_dists-homophily.py
+}
+
+# clean
+@clean:
+{
+    rm -rf preprocessed/ deps.preprocessed CONFS
+}
