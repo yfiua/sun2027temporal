@@ -1,0 +1,49 @@
+@all: [deps.artifacts];
+
+@plots: plot-ppc-edges.pdf plot-ppc-triangles.pdf plot-ppc-tetrahedra.pdf;
+
+CONFS = {WS16 ICCSS17 ECSS18 ECIR19}
+N_THRESH_EDGES = {20}
+N_THRESH_TRIANGLES = {20}
+N_THRESH_TETRAHEDRA = {10}
+
+>deps.artifacts: CONFS N_THRESH_EDGES N_THRESH_TRIANGLES N_THRESH_TETRAHEDRA
+{
+    for CONF in $(cat CONFS); do
+        for N_THRES in $(cat N_THRESH_EDGES); do
+            echo "artifacts/edges-${CONF}-N_THRES-${N_THRES}.RData"
+        done
+    done
+    for CONF in $(cat CONFS); do
+        for N_THRES in $(cat N_THRESH_TRIANGLES); do
+            echo "artifacts/triangles-${CONF}-N_THRES-${N_THRES}.RData"
+        done
+    done
+    for CONF in $(cat CONFS); do
+        for N_THRES in $(cat N_THRESH_TETRAHEDRA); do
+            echo "artifacts/tetrahedra-${CONF}-N_THRES-${N_THRES}.RData"
+        done
+    done
+}
+
+artifacts/:
+{
+    mkdir -p artifacts/
+}
+
+artifacts/$Kn-$CONF-N_THRES-$N_THRESH.RData: ../conferences/preprocessed/$Kn-duration-$CONF.csv -p artifacts/ $Kn-ppc-conferences.R
+{
+    Rscript $Kn-ppc-conferences.R ../conferences/preprocessed/$Kn-duration-$CONF.csv artifacts/$Kn-$CONF-N_THRES-$N_THRESH.RData $N_THRESH
+}
+
+plot-ppc-$Kn.pdf: plot-ppc-$Kn.R [deps.artifacts]
+{
+    Rscript plot-ppc-$Kn.R
+}
+
+# clean
+@clean:
+{
+    rm -rf deps.* *.rds CONFS N_THRESH_* *.pdf
+    rm -rf artifacts/
+}
