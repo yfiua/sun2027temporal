@@ -1,6 +1,6 @@
 # Models and analyses - Conferences
 
-Models and analyses of the conferences dataset.
+Models and analyses of the conference datasets.
 
 * `deps.results`: Bayesian model comparison of the five models from Mechanisms I and II (Table 1, Supplementary Note 3)
 * `deps.results.homophily`, `deps.results.homophily-null`: Bayesian model comparison and null models for assessing intergroup differences in contact duration (Figure 5)

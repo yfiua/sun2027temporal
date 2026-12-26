@@ -13,20 +13,22 @@ Although some random seeds are fixed in the code, bit-to-bit reproducibility is 
 
 ## Folder structure
 
-* `conferences`: Preprocessing and plotting code for the conferences dataset.
-* `schools`: Preprocessing and plotting code for the school datasets.
-* `rstan`: Models for conferences dataset and results.
-* `rstan-schools`: Models for school datasets and results.
-* `prior-*`: Models with more informative priors for conferences dataset and results.
-* `simulation`: Simulation code.
-* `ppc`: Posterior predictive checks.
-* `utils`: Utility functions.
+* `conferences/`: Preprocessing and plotting code for the conference datasets.
+* `schools/`: Preprocessing and plotting code for the school datasets.
+* `rstan/`: Models for conference datasets and results.
+* `rstan-schools/`: Models for school datasets and results.
+* `ppc/`: Posterior predictive checks.
+* `prior-*/`: Models with more informative priors for conference datasets and results.
+* `simulation/`: Simulation code.
+* `utils/`: Utility functions.
 
 ## Execution
 
 1. Configure the Python and R environment (\*nix is strongly recommended)
-2. Get and preprocess the datasets (see `conferences/` and `schools/`)
+2. Get and preprocess the datasets (see `conferences/` and `schools/`, not needed for simulation)
 3. Go to corresponding directories to perform the analyses
+
+The Stan models are parallelized across four chains. The entire analysis, when properly parallelized, is expected to be completed within 120 hours using 16 CPU cores and 96 GB of RAM.
 
 ## Authors
 

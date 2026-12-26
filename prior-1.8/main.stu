@@ -64,7 +64,12 @@ results/$Kn-$CONF-N_THRES-$N_THRESH.csv: results/$Kn-$CONF-N_THRES-$N_THRESH.dia
     Rscript $Kn-model-comparison-conferences.R ../conferences/preprocessed/$Kn-duration-$CONF.csv $N_THRESH
 }
 
->results/homophily-$Kn-${CONF}-null: ../conferences/preprocessed/$Kn-duration-$CONF.csv -p results/ $Kn-model-comparison-conferences-null.R
+>results/homophily-$Kn-${CONF}: ../conferences/preprocessed/$Kn-duration-$CONF.csv -p results/ $Kn-model-comparison-conferences-homophily.R $Kn-powerlaw.stan $Kn-hierarchical-powerlaw-groupwise.stan
+{
+    Rscript $Kn-model-comparison-conferences-homophily.R ../conferences/preprocessed/$Kn-duration-$CONF.csv
+}
+
+>results/homophily-$Kn-${CONF}-null: ../conferences/preprocessed/$Kn-duration-$CONF.csv -p results/ $Kn-model-comparison-conferences-null.R $Kn-powerlaw.stan $Kn-hierarchical-powerlaw-groupwise.stan
 {
     Rscript $Kn-model-comparison-conferences-null.R ../conferences/preprocessed/$Kn-duration-$CONF.csv
 }

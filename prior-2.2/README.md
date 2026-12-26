@@ -1,6 +1,6 @@
 # Robustness test -- Models with informative priors $\mu_\alpha = 2.2$
 
-Models and analyses of the conferences dataset using informative priors $\mu_\alpha = 2.2$ (Supplementary Note 7).
+Models and analyses of the conference datasets using informative priors $\mu_\alpha = 2.2$ (Supplementary Note 7).
 
 * `deps.results`: Bayesian model comparison of the five models from Mechanisms I and II
 * `deps.results.homophily`, `deps.results.homophily-null`: Bayesian model comparison and null models for assessing intergroup differences in contact duration
